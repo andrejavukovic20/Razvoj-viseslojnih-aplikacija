@@ -1,0 +1,58 @@
+<div class="container">
+    <h3 mat-dialog-title *ngIf="flag == 1">Dodavanje stavke racuna</h3>
+    <h3 mat-dialog-title *ngIf="flag == 2"> Azuriranje stavke racuna: {{data.id}}</h3>
+    <h3 mat-dialog-title *ngIf="flag == 3">Brisanje stavke racuna: {{data.id}</h3>
+
+    
+    <form class="mat-dialog-content" #formControl="ngForm"> 
+     
+        <div class="form" >
+            <mat-form-field *ngIf="flag == 1">
+                <mat-select   placeholder="Racun" name="Racun"  [(ngModel)]="data.racun" required>
+                    <mat-option *ngFor="let racun of racuni" [value]="racun">
+                        {{racun.datum}}
+
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="form" >
+            <mat-form-field *ngIf="flag == 2 || flag==3">
+                <mat-select [compareWith]="compare"  placeholder="Racun" name="Racun" [disabled]="flag==3"
+                 [(ngModel)]="data.racun" required>
+                    <mat-option *ngFor="let racun of racuni" [value]="racun">
+                        {{racun.datum}}
+
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="form">
+            <mat-form-field>
+                <input matInput placeholder="Cijena" name="Cijena" [disabled]="flag==3" 
+                [(ngModel)]="data.cena" required/>
+            </mat-form-field>
+        </div>
+        <div class="form">
+            <mat-form-field>
+                <input matInput placeholder="Kolicina" name="Kolicina" [disabled]="flag==3" [(ngModel)]="data.kolona" required/>
+            </mat-form-field>
+        </div>
+        <div class="form">
+            <mat-form-field>
+                <input matInput placeholder="Jedinica Mjere" name="Jedinica mjere" [disabled]="flag==3" 
+                [(ngModel)]="data.jedinicaMere" required/>
+            </mat-form-field>
+        </div>
+    
+    </form>
+
+    <div class="mat-dialog-actions">
+        <button matButton *ngIf="flag == 1" type="submit" mat-dialog-close ="1" [disabled]="!formControl.valid"(click)="add()">Sacuvaj</button>
+        <button matButton *ngIf="flag == 2" type="submit" mat-dialog-close ="1" [disabled]="!formControl.valid"(click)="update()">Modifikuj</button>
+        <button matButton *ngIf="flag == 3" mat-dialog-close ="1" (click)="delete()">Obrisi</button>
+        <button matButton (click)="cancel()">Ponisti</button>
+    </div>
+</div>

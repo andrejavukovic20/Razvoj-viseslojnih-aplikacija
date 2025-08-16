@@ -1,0 +1,125 @@
+
+drop table if exists proizvod cascade;
+drop table if exists proizvodjac cascade;
+drop table if exists racun cascade;
+drop table if exists stavka_racun cascade;
+
+
+
+create table racun(
+id integer primary key,
+datum varchar,
+nacin_placanja varchar(10)
+);
+create table proizvodjac(
+id integer primary key,
+naziv varchar(20),
+adresa varchar(50),
+kontakt varchar(10)
+);
+create table proizvod (
+id integer primary key,
+naziv varchar(20),
+proizvodjac integer not null,
+  constraint fk_proizvod_proizvodjac foreign key(proizvodjac) references proizvodjac(id)
+);
+
+
+create table stavka_racun(
+    id integer primary key,
+    redni_broj integer,
+    kolona numeric,
+    jedinica_mere varchar(10),
+    cena numeric,
+    racun integer not null,
+    proizvod integer not null,
+    constraint fk_stavka_racuna_racun foreign key(racun) references racun(id),
+    constraint fk_stavka_racuna_proizvod foreign key(proizvod) references proizvod(id)
+);
+
+create index idx_proizvodjac_pk on proizvodjac(id);
+create index idx_proizvod_pk on proizvod(id);
+create index idx_racun_pk on racun(id);
+create index idx_stavka_racun_pk on stavka_racun(id);
+
+create index if exists idx_proiz_fk_proizvodjac on proizvod(proizvodjac);
+create index if exists idx_rac_fk_stavka_racun on stavka_racun(racun);
+create index if exists idx_pro_fk_stavka_racun on stavka_racun(proizvod);
+
+drop sequence proizvodjac_id_seq;
+create sequence proizvodjac_id_seq
+minvalue 0
+start with 1;
+
+drop sequence proizvod_id_seq;
+create sequence proizvod_id_seq
+minvalue 0
+start with 1;
+
+drop sequence racun_id_seq;
+create sequence racun_id_seq
+minvalue 0
+start with 1;
+
+drop sequence stavka_racun_id_seq;
+create sequence stavka_racun_id_seq
+minvalue 0
+start with 1;
+
+
+
+insert into proizvodjac
+values(nextval('proizvodjac_id_seq'), 'MSM', 'Bulevar Oslobodjenja 1', '052222555');
+insert into proizvodjac
+values(nextval('proizvodjac_id_seq'), 'NNN', 'Trg Mladenaca', '052233555');
+insert into proizvodjac
+values(nextval('proizvodjac_id_seq'), 'ABAB', 'Dunavska 3', '0534452555');
+insert into proizvodjac
+values(nextval('proizvodjac_id_seq'), 'FTN', 'Dunavska 34', '0534452555');
+
+
+insert into racun
+values(nextval('racun_id_seq'), to_date('08.03.2022.','dd.mm.yyyy.'), 'kartica');
+insert into racun
+values(nextval('racun_id_seq'), to_date('08.02.2022.','dd.mm.yyyy.'), 'gotovina');
+insert into racun
+values(nextval('racun_id_seq'), to_date('03.03.2022.','dd.mm.yyyy.'), 'gotovina');
+insert into racun
+values(nextval('racun_id_seq'), to_date('01.03.2022.','dd.mm.yyyy.'), 'kartica');
+
+insert into proizvod
+values(nextval('proizvod_id_seq'), 'Tastatura', 1);
+insert into proizvod
+values(nextval('proizvod_id_seq'), 'Mis',2);
+insert into proizvod
+values(nextval('proizvod_id_seq'), 'Monitor', 1);
+insert into proizvod
+values(nextval('proizvod_id_seq'), 'Slusalice', 2);
+      
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '1', '5', 'komad', '12200', 1, 3);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '2', '15', 'komad', '2222200', 2,4);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '3', '2', 'komad', '2200', 3, 5);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '4', '6', 'komad', '212121',4, 6);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '5', '1', 'komad', '1200', 1, 3);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '6', '10', 'komad', '505050', 2, 4);
+insert into stavka_racun
+values(nextval('stavka_racun_id_seq'), '7', '34', 'komad', '43232', 3, 5);
+
+
+insert into proizvod(id, naziv, proizvodjac)
+values(-100, 'test_naziv', 1);
+
+insert into proizvodjac(id, naziv, adresa, kontakt)
+values(-100, 'test_naz', 'test_adr', 'test_kon')
+
+insert into racun(id, datum, nacin_placanja)
+values(-100, to_date('08.04.2023.','dd.mm.yyyy.'), 'kes')
+
+insert into stavka_racun(id, redni_broj, kolona, jedinica_mere, cena, racun, proizvod)
+values(-100, '2', '4', 'test_jm', 2212, 1, 3)

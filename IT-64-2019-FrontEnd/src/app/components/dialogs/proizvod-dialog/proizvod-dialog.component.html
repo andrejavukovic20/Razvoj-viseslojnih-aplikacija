@@ -1,0 +1,42 @@
+<div class="container">
+    <h3 mat-dialog-title *ngIf="flag == 1">Dodavanje proizvoda</h3>
+    <h3 mat-dialog-title *ngIf="flag == 2"> Azuriranje proizvoda: {{data.naziv}}</h3>
+    <h3 mat-dialog-title *ngIf="flag == 3">Brisanje proizvoda: {{data.naziv}}</h3>
+
+    
+    <form class="mat-dialog-content" #formControl="ngForm"> 
+        <div class="form">
+            <mat-form-field>
+                <input matInput placeholder="Naziv" name="Naziv" [disabled]="flag==3" [(ngModel)]="data.naziv" required/>
+            </mat-form-field>
+        </div>
+        <div class="form" *ngIf="flag == 1">
+            <mat-form-field>
+                <mat-select   placeholder="Proizvodjac" name="Proizvodjac"  [(ngModel)]="data.proizvodjac" required>
+                    <mat-option *ngFor="let proizvodjac of proizvodjaci" [value]="proizvodjac">
+                        {{proizvodjac.naziv}}
+
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="form" *ngIf="flag == 2 || flag==3">
+            <mat-form-field>
+                <mat-select [compareWith]="compare"  placeholder="Proizvodjac" name="Proizvodjac" [disabled]="flag==3" [(ngModel)]="data.proizvodjac" required>
+                    <mat-option *ngFor="let proizvodjac of proizvodjaci" [value]="proizvodjac">
+                        {{proizvodjac.naziv}}
+
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </form>
+
+    <div class="mat-dialog-actions">
+        <button matButton *ngIf="flag == 1" type="submit" mat-dialog-close ="1" [disabled]="!formControl.valid"(click)="add()">Sacuvaj</button>
+        <button matButton *ngIf="flag == 2" type="submit" mat-dialog-close ="1" [disabled]="!formControl.valid"(click)="update()">Modifikuj</button>
+        <button matButton *ngIf="flag == 3" mat-dialog-close ="1" (click)="delete()">Obrisi</button>
+        <button matButton (click)="cancel()">Ponisti</button>
+    </div>
+</div>

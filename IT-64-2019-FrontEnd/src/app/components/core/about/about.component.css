@@ -1,0 +1,52 @@
+.title-center {
+    margin: 0 auto;
+  } 
+/* Split the screen in half */
+.split {
+  height: 100%;
+  width: 40%;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  overflow-x: hidden;
+ 
+}
+
+/* Control the left side */
+.left {
+  margin-top: 5%;
+  margin-left: 13%;
+  left: 14%;
+  background-color:#c2185b;
+}
+
+/* Control the right side */
+.right {
+  margin-top: 5%;
+  right: 0%;
+  background-color: #484f4f;
+  color: white;
+  margin-bottom: 50%;
+    
+}
+#image{
+  margin-top: 10%;
+  margin-left: 5%;
+}
+.h3{
+  margin-top: 10%;
+  margin-left: 6%;
+  font-size: large;
+  color: white;
+}
+
+.li{
+  margin-left: 8%;
+  font-size: large;
+}
+
+.p{
+  margin-left: 4%;
+}
+
+
